@@ -7,8 +7,8 @@ import org.jetbrains.kotlin.gradle.targets.js.yarn.YarnPlugin
 import org.jetbrains.kotlin.gradle.targets.js.yarn.YarnRootExtension
 
 plugins {
-    kotlin("multiplatform") version "2.4.20"
-    kotlin("plugin.serialization") version "2.4.20"
+    kotlin("multiplatform") version "2.5.0"
+    kotlin("plugin.serialization") version "2.5.0"
     id("com.gradleup.shadow") version "9.6.1"
 }
 
@@ -58,7 +58,7 @@ kotlin {
                 implementation(project.dependencies.platform("org.jetbrains.kotlinx:kotlinx-coroutines-bom:1.11.0"))
                 implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core")
 
-                implementation(project.dependencies.platform("org.jetbrains.kotlinx:kotlinx-serialization-bom:1.11.0"))
+                implementation(project.dependencies.platform("org.jetbrains.kotlinx:kotlinx-serialization-bom:1.13.0"))
                 implementation("org.jetbrains.kotlinx:kotlinx-serialization-core")
                 implementation("org.jetbrains.kotlinx:kotlinx-serialization-json")
             }
@@ -67,7 +67,7 @@ kotlin {
             dependencies {
                 implementation(kotlin("test"))
 
-                implementation(project.dependencies.platform("io.kotest:kotest-bom:6.2.5"))
+                implementation(project.dependencies.platform("io.kotest:kotest-bom:6.3.0"))
                 implementation("io.kotest:kotest-common")
                 implementation("io.kotest:kotest-assertions-core")
                 implementation("io.kotest:kotest-assertions-table")
@@ -84,7 +84,7 @@ kotlin {
                 implementation("org.jetbrains.kotlinx:kotlinx-coroutines-slf4j")
 
                 implementation("org.eclipse.paho:org.eclipse.paho.client.mqttv3:1.2.5") { because("publish scans over MQTT 3; no transitive dependencies") }
-                implementation("org.jmdns:jmdns:3.6.3") { because("mDNS / Bonjour based hostname resolution") }
+                implementation("org.jmdns:jmdns:3.6.5") { because("mDNS / Bonjour based hostname resolution") }
             }
             languageSettings.optIn("kotlin.io.path.ExperimentalPathApi")
         }
@@ -102,7 +102,7 @@ kotlin {
 
         jsMain {
             dependencies {
-                val fritz2Version = "1.0-RC21"
+                val fritz2Version = "1.0"
                 implementation("dev.fritz2:core:$fritz2Version")
 
                 implementation(npm("mqtt", "5.16.0")) { because("MQTT client for the browser; imported as mqtt/dist/mqtt.esm") }
